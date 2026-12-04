@@ -145,7 +145,7 @@ Unknown words still trigger a command 22.5% of the time, the weakest spot. The ~
 
 - **AI/ML Engineer Intern**, Aventusoft Inc. · Aug 2025 – May 2026
 - **Software Engineer in Test**, Huron Consulting Group · Jun 2023 – Jun 2024
-- **Machine Learning Engineer Intern**, YBI Foundation, Delhi · Jan 2023 – Jun 2023
+- **Machine Learning Engineer Intern**, YBI Foundation · Jan 2023 – Jun 2023
 
 **Education**
 
