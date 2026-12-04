@@ -150,7 +150,7 @@ Unknown words still trigger a command 22.5% of the time, the weakest spot. The ~
 **Education**
 
 - **M.S. Artificial Intelligence Systems**, University of Florida · 2024 – 2026
-- **B.E. Information Science and Engineering**, Visvesvaraya Technological University, Bengaluru · 2019 – 2023
+- **B.E. Information Science and Engineering**, Visvesvaraya Technological University · 2019 – 2023
 
 **Certifications**
 
