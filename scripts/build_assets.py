@@ -81,9 +81,19 @@ CARDS = [
         "lines": ["Tailor a Word resume locally.", "Keep the original formatting.", "Download a DOCX + drafts ZIP."],
         "chips": ["n8n", "Ollama", "JavaScript", "Docker"],
         "pill": "LIVE DEMO",
-        "accent": "#32c9a4",
-        "accent2": "#4c8dff",
-        "art": "graph3d",
+        "accent": "#e8b764",
+        "accent2": "#9085e9",
+        "art": "document_stack",
+    },
+    {
+        "file": "card-ride-along.svg",
+        "title": "Ride Along",
+        "lines": ["Find a carpool or offer a seat.", "Drivers review seat requests.", "Contacts unlock after approval."],
+        "chips": ["Node.js", "DynamoDB", "Amazon S3", "Render"],
+        "pill": "LIVE DEMO",
+        "accent": "#a48bff",
+        "accent2": "#9ef0bc",
+        "art": "carpool_loop",
     },
 ]
 
@@ -389,6 +399,71 @@ def typing() -> str:
 
 def card_art(kind: str, a: str, b: str) -> str:
     ox, oy = 330, 70  # art area origin (130 x 90)
+    if kind == "document_stack":
+        return f"""<g transform="translate(399 127)" aria-hidden="true">
+  <ellipse cx="0" cy="39" rx="54" ry="12" fill="#080c1a" opacity=".65"/>
+  <path d="M-53 25 7-7 56 11-3 45Z" fill="#211e3e" stroke="{b}" stroke-opacity=".46"/>
+  <path d="M-53 25-3 45 56 11v7L-3 52l-50-20Z" fill="#100f26"/>
+  <path d="M-43 10 8-19 46-5-5 25Z" fill="#423762" stroke="{b}" stroke-opacity=".7"/>
+  <path d="M-43 10-5 25 46-5v5L-5 30l-38-15Z" fill="#282146"/>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0;0 0" keyTimes="0;0.37;0.75;1" dur="4.6s" repeatCount="indefinite"/>
+    <path d="M-38-5 12-34 42-23 42-14-5 12Z" fill="#75598f"/>
+    <path d="M-38-8 12-37 33-29 43-17-5 10Z" fill="#d7c6ef" stroke="{b}" stroke-opacity=".75"/>
+    <path d="M33-29 31-21 43-17Z" fill="#9a7fbd"/>
+    <path d="M-24-7 10-27M-17-3 15-22M-10 0 21-17" stroke="#514a76" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-30-4 30-27" stroke="{a}" stroke-width="1.8" stroke-linecap="round" opacity="0">
+      <animate attributeName="d" values="M-30-4 30-27;M-8 6 41-16;M-30-4 30-27" dur="4.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;.9;0;0" keyTimes="0;.16;.50;.75;1" dur="4.6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g transform="translate(41 25)">
+    <circle r="11" fill="#46344e" stroke="{a}" stroke-width="1.2"/>
+    <path d="m-4 0 3 3 5-6" fill="none" stroke="{a}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle r="11" fill="none" stroke="{a}" opacity="0">
+      <animate attributeName="r" values="11;11;19;19" keyTimes="0;.63;.9;1" dur="4.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;.8;0;0" keyTimes="0;.61;.64;.9;1" dur="4.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</g>"""
+    if kind == "carpool_loop":
+        loop = "M0 0 C-16 5-43-2-53-15 C-64-26-49-40-26-45 C5-53 41-49 45-34 C50-20 24-7 0 0Z"
+        return f"""<g transform="translate(396 128)" aria-hidden="true">
+  <ellipse cx="2" cy="33" rx="59" ry="10" fill="#060a16" opacity=".62"/>
+  <path d="M-65 4-11-29 66-9v9L12 39-65 13Z" fill="#30254f"/>
+  <path d="M-65 4 12 30v9l-77-26Z" fill="#201a3e"/>
+  <path d="M-65 4-11-29 66-9 12 30Z" fill="#39305c" stroke="{a}" stroke-opacity=".55"/>
+  <path d="{loop}" transform="translate(7 24)" fill="#362d59" stroke="#15182c" stroke-width="11" stroke-linejoin="round"/>
+  <path d="{loop}" transform="translate(7 24)" fill="none" stroke="{a}" stroke-opacity=".72" stroke-width="1.3" stroke-dasharray="3 4"/>
+  <path d="M-13-6 3-14 22-9 6 1Z" fill="#4c6074"/>
+  <path d="M-13-6 6 1v6l-19-7Z" fill="#303956"/>
+  <path d="M6 1 22-9v6L6 7Z" fill="#354b5e"/>
+  <g transform="translate(-46 8)">
+    <ellipse rx="9" ry="4" fill="{a}" opacity=".42"/>
+    <path d="M0 0Q-8-9-8-17a8 8 0 0 1 16 0Q8-9 0 0Z" fill="{a}"/>
+    <circle cy="-17" r="3" fill="#211a3d"/>
+    <ellipse rx="7" ry="3" fill="none" stroke="{a}" opacity="0">
+      <animate attributeName="rx" values="7;15;15" keyTimes="0;.42;1" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".8;0;0" keyTimes="0;.42;1" dur="3s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <g transform="translate(47 -12)">
+    <ellipse rx="9" ry="4" fill="{b}" opacity=".42"/>
+    <path d="M0 0Q-8-9-8-17a8 8 0 0 1 16 0Q8-9 0 0Z" fill="{b}"/>
+    <circle cy="-17" r="3" fill="#203c35"/>
+    <ellipse rx="7" ry="3" fill="none" stroke="{b}" opacity="0">
+      <animate attributeName="rx" values="7;15;15" keyTimes="0;.42;1" begin="1.5s" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".8;0;0" keyTimes="0;.42;1" begin="1.5s" dur="3s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <g transform="translate(7 24)"><g>
+    <animateMotion path="{loop}" dur="6.8s" repeatCount="indefinite" rotate="auto"/>
+    <rect x="-9" y="-4" width="18" height="9" rx="3.5" fill="#14182e"/>
+    <rect x="-9" y="-5.5" width="18" height="8" rx="3.5" fill="{b}"/>
+    <rect x="-3.5" y="-5" width="7.5" height="7" rx="2" fill="#476a69"/>
+    <path d="M7-4v1m0 3v1" stroke="#fbf3c4" stroke-width="1.5" stroke-linecap="round"/>
+  </g></g>
+</g>"""
     if kind == "graph3d":
         rnd = _random.Random(11)
         nodes = [(rnd.uniform(-1, 1), rnd.uniform(-0.8, 0.8), rnd.uniform(-1, 1)) for _ in range(13)]

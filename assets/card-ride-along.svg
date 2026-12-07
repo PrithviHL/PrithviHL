@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="250" viewBox="0 0 480 250" role="img" aria-label="Ride Along: Find a carpool or offer a seat. Drivers review seat requests. Contacts unlock after approval.">
+<title>Ride Along: Find a carpool or offer a seat. Drivers review seat requests. Contacts unlock after approval.</title>
+
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121a31"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
+  <radialGradient id="hl" cx="0.92" cy="0.05" r="0.7"><stop offset="0" stop-color="#a48bff" stop-opacity="0.28"/><stop offset="1" stop-color="#a48bff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a48bff" stop-opacity="0.7"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="1" stop-color="#9ef0bc" stop-opacity="0.6"/></linearGradient>
+</defs>
+<rect width="480" height="250" rx="18" fill="url(#bg)"/>
+<rect width="480" height="250" rx="18" fill="url(#hl)"/>
+<rect x="0.75" y="0.75" width="478.5" height="248.5" rx="17.5" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect x="28" y="28" width="6" height="34" rx="3" fill="#a48bff"/>
+  <text x="46" y="55" font-size="24" font-weight="800" letter-spacing="-0.4" fill="#f2f4fa">Ride Along</text>
+  <g transform="translate(346 30)">
+    <rect width="106" height="26" rx="13" fill="#a48bff" fill-opacity="0.14" stroke="#a48bff" stroke-opacity="0.45"/>
+    <circle cx="14" cy="13" r="4" fill="#a48bff"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+    <text x="24" y="17.5" font-size="11.5" font-weight="700" letter-spacing="1" fill="#f2f4fa">LIVE DEMO</text>
+  </g>
+  <text x="28" y="108" font-size="14.5" fill="#c4c9d8">Find a carpool or offer a seat.</text><text x="28" y="130" font-size="14.5" fill="#c4c9d8">Drivers review seat requests.</text><text x="28" y="152" font-size="14.5" fill="#c4c9d8">Contacts unlock after approval.</text>
+  <rect x="28" y="196" width="74" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/><text x="65" y="214.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#c4c9d8">Node.js</text><rect x="110" y="196" width="81" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/><text x="150" y="214.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#c4c9d8">DynamoDB</text><rect x="199" y="196" width="89" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/><text x="243" y="214.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#c4c9d8">Amazon S3</text><rect x="296" y="196" width="66" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/><text x="329" y="214.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#c4c9d8">Render</text>
+</g>
+<g opacity="0.95"><g transform="translate(396 128)" aria-hidden="true">
+  <ellipse cx="2" cy="33" rx="59" ry="10" fill="#060a16" opacity=".62"/>
+  <path d="M-65 4-11-29 66-9v9L12 39-65 13Z" fill="#30254f"/>
+  <path d="M-65 4 12 30v9l-77-26Z" fill="#201a3e"/>
+  <path d="M-65 4-11-29 66-9 12 30Z" fill="#39305c" stroke="#a48bff" stroke-opacity=".55"/>
+  <path d="M0 0 C-16 5-43-2-53-15 C-64-26-49-40-26-45 C5-53 41-49 45-34 C50-20 24-7 0 0Z" transform="translate(7 24)" fill="#362d59" stroke="#15182c" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M0 0 C-16 5-43-2-53-15 C-64-26-49-40-26-45 C5-53 41-49 45-34 C50-20 24-7 0 0Z" transform="translate(7 24)" fill="none" stroke="#a48bff" stroke-opacity=".72" stroke-width="1.3" stroke-dasharray="3 4"/>
+  <path d="M-13-6 3-14 22-9 6 1Z" fill="#4c6074"/>
+  <path d="M-13-6 6 1v6l-19-7Z" fill="#303956"/>
+  <path d="M6 1 22-9v6L6 7Z" fill="#354b5e"/>
+  <g transform="translate(-46 8)">
+    <ellipse rx="9" ry="4" fill="#a48bff" opacity=".42"/>
+    <path d="M0 0Q-8-9-8-17a8 8 0 0 1 16 0Q8-9 0 0Z" fill="#a48bff"/>
+    <circle cy="-17" r="3" fill="#211a3d"/>
+    <ellipse rx="7" ry="3" fill="none" stroke="#a48bff" opacity="0">
+      <animate attributeName="rx" values="7;15;15" keyTimes="0;.42;1" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".8;0;0" keyTimes="0;.42;1" dur="3s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <g transform="translate(47 -12)">
+    <ellipse rx="9" ry="4" fill="#9ef0bc" opacity=".42"/>
+    <path d="M0 0Q-8-9-8-17a8 8 0 0 1 16 0Q8-9 0 0Z" fill="#9ef0bc"/>
+    <circle cy="-17" r="3" fill="#203c35"/>
+    <ellipse rx="7" ry="3" fill="none" stroke="#9ef0bc" opacity="0">
+      <animate attributeName="rx" values="7;15;15" keyTimes="0;.42;1" begin="1.5s" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".8;0;0" keyTimes="0;.42;1" begin="1.5s" dur="3s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <g transform="translate(7 24)"><g>
+    <animateMotion path="M0 0 C-16 5-43-2-53-15 C-64-26-49-40-26-45 C5-53 41-49 45-34 C50-20 24-7 0 0Z" dur="6.8s" repeatCount="indefinite" rotate="auto"/>
+    <rect x="-9" y="-4" width="18" height="9" rx="3.5" fill="#14182e"/>
+    <rect x="-9" y="-5.5" width="18" height="8" rx="3.5" fill="#9ef0bc"/>
+    <rect x="-3.5" y="-5" width="7.5" height="7" rx="2" fill="#476a69"/>
+    <path d="M7-4v1m0 3v1" stroke="#fbf3c4" stroke-width="1.5" stroke-linecap="round"/>
+  </g></g>
+</g></g>
+</svg>
