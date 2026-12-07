@@ -53,7 +53,12 @@
       <a href="https://rolecraft-atr5.onrender.com/"><img src="assets/card-rolecraft.svg" alt="RoleCraft: DOCX-only resume tailoring that preserves Word formatting and returns the resume, outreach drafts, and review notes in one ZIP" width="100%"></a>
       <p align="center"><a href="https://rolecraft-atr5.onrender.com/"><b>▶ Live demo</b></a> · <a href="https://github.com/PrithviHL/rolecraft">Code</a></p>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <h3 align="center">Ride Along</h3>
+      <p>Carpool board where drivers post open seats, review rider requests, and choose whom to accept. Contact details become visible after approval.</p>
+      <p align="center">Node.js · DynamoDB · Amazon S3 · Render</p>
+      <p align="center"><a href="https://ride-along-rabh.onrender.com/"><b>▶ Live demo</b></a> · <a href="https://prithvihl.github.io/#project/ride-along">Project details</a></p>
+    </td>
   </tr>
 </table>
 
