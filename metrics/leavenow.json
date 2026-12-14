@@ -122,5 +122,39 @@
     "Walking accuracy is unmeasured: no timed pedestrian ground truth.",
     "One-date generated searches do not establish citywide coverage, global optimality or guaranteed connections.",
     "Render hosts a Docker service; Kubernetes is tested locally/in CI. AWS EKS/DynamoDB are not deployed."
-  ]
+  ],
+  "currentRelease": {
+    "date": "2026-12-14",
+    "codeCommit": "df28a76",
+    "automatedTests": {
+      "node": 105,
+      "python": 76,
+      "total": 181,
+      "failures": 0
+    },
+    "serverLineCoveragePercent": 92.75,
+    "moduleLineCoveragePercent": {
+      "recommendations.js": 100,
+      "start.js": 100,
+      "approach.js": 100,
+      "tracking.js": 95.39,
+      "schedule.js": 95.91,
+      "journeys.js": 92.23
+    },
+    "ci": [
+      "https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/49380260136",
+      "https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/49380260335"
+    ],
+    "features": [
+      "Google or email/password (Amazon Cognito) sign-in",
+      "Saved Home/Work and recent places, shareable trip links",
+      "Leave reminders and home-screen install",
+      "Accessibility: larger text, focus outlines, shapes as well as colour",
+      "Missed-bus detection with a 'Did you get on?' check and riding mode",
+      "Timetable times for buses parked at their first stop",
+      "Road-following live bus approach line",
+      "Stop-by-stop trip list with expandable stops"
+    ],
+    "scope": "Feed-run, latency and memory figures in this file are from 2026-11-18 and were not re-run for this release."
+  }
 }

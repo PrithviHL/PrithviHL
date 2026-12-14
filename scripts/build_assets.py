@@ -58,8 +58,8 @@ CARDS = [
     {
         "file": "card-leavenow-gainesville.svg",
         "title": "LeaveNow",
-        "lines": ["Gainesville RTS: 972 stops.", "127 automated tests passed.", "OSM walks + exact-trip tracking."],
-        "chips": ["Python", "Streamlit", "GTFS", "Docker"],
+        "lines": ["Gainesville RTS: 972 stops, live", "buses + missed-bus alerts.", "181 tests, 92.8% coverage."],
+        "chips": ["Node.js", "Python", "GTFS", "Docker"],
         "pill": "LIVE DEMO",
         "accent": "#ff9f43",
         "accent2": "#ff6b6b",

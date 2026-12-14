@@ -30,7 +30,7 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://leavenow-prithvihl.onrender.com"><img src="assets/card-leavenow-gainesville.svg" alt="LeaveNow: 972 Gainesville RTS stops, 127 automated tests passed, OSM walking and exact-trip tracking" width="100%"></a>
+      <a href="https://leavenow-prithvihl.onrender.com"><img src="assets/card-leavenow-gainesville.svg" alt="LeaveNow: 972 Gainesville RTS stops, live bus tracking and missed-bus alerts, 181 automated tests, 92.8% server line coverage" width="100%"></a>
       <p align="center"><a href="https://leavenow-prithvihl.onrender.com"><b>▶ Live demo</b></a> · <a href="https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/tree/feature/streamlit-containers">Code</a> · <a href="https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md">Evaluation</a></p>
     </td>
     <td width="50%" valign="top">
@@ -62,17 +62,17 @@
 
 <sub>Live demos run on free hosting and may take up to a minute to wake up.</sub>
 
-### LeaveNow — current verification (November 18, 2026)
+### LeaveNow — current release (December 14, 2026)
 
 | Metric | Result | Scope |
 |---|---:|---|
-| Automated tests | **127 passed** | 77 Node + 50 Python; both CI workflows passed |
-| Walking oracle | **1,296 pairs** | Generated directed/stair/crossing routes checked against Dijkstra |
-| Robustness cases | **128 evidence combinations · 600 delay scenarios** | Calculation and transfer-feasibility checks |
-| Current-policy feed sample | **120 searches · 2,428 candidates** | One service date, not observed passenger trips |
-| Timing invariants | **0 failures** | Includes 31 transfer candidates and 4,887 walking-leg instances |
+| Automated tests | **181 passed** | 105 Node + 76 Python; [CI](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/49380260136) and [container/Kubernetes](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/49380260335) workflows passed |
+| Server line coverage | **92.8%** | Recommendations, start-of-route and approach modules 100%; tracking 95.4% |
+| Walking oracle | **1,296 pairs** | Generated directed/stair/crossing routes checked against Dijkstra (Nov 18) |
+| Robustness cases | **128 evidence combinations · 600 delay scenarios** | Calculation and transfer-feasibility checks (Nov 18) |
+| Real-feed sample | **120 searches · 2,428 candidates · 0 invariant failures** | One service date, 16.8 ms median / 62.5 ms p95 local routing (Nov 18) |
 
-Exact-trip tracking, verified live destination ETAs, OSM walks, a zero-buffer exception at the boarding stop, and pan/zoom preservation are deployed. Real-world bus-arrival MAE and measured pedestrian accuracy remain unmeasured. [Canonical evidence and version history](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [Saved JSON snapshot](metrics/leavenow.json).
+New in December: missed-bus detection with a "Did you get on?" check and riding mode to the get-off stop, timetable times for buses parked at their first stop, a stop-by-stop trip list, road-following live bus lines, email accounts (Amazon Cognito), saved places, leave reminders, home-screen install and accessibility support. Real-world bus-arrival MAE and measured pedestrian accuracy remain unmeasured. [Canonical evidence and version history](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [Saved JSON snapshot](metrics/leavenow.json).
 
 ### LeaveNow — historical pre-OSM routing results
 
@@ -235,4 +235,4 @@ AWS Certified Solutions Architect · Google Cloud Generative AI Leader · AWS Be
 
 ### LeaveNow — OpenStreetMap walking rollout
 
-The live app now uses local A* over a bundled Gainesville OSM pedestrian graph for access, transfer and final walks. Conservative pace and crossing/stair allowances feed bus catchability; uncovered paths are labelled estimates. Combined stop/address suggestions and current-location input keep the search simple. No paid walking API is required. The rollout passed 94 tests and both CI workflows. The availability and latency figures above are a **pre-OSM historical baseline**, not measurements of the new version. [Coverage, license, limitations and deployment evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/walking-routing.md).
+The live app now uses local A* over a bundled Gainesville OSM pedestrian graph for access, transfer and final walks. Conservative pace and crossing/stair allowances feed bus catchability; uncovered paths are labelled estimates. Combined stop/address suggestions and current-location input keep the search simple. No paid walking API is required. The rollout passed 94 tests and both CI workflows (181 as of December 14). The availability and latency figures above are a **pre-OSM historical baseline**, not measurements of the new version. [Coverage, license, limitations and deployment evidence](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/walking-routing.md).
