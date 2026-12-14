@@ -95,6 +95,16 @@ CARDS = [
         "accent2": "#9ef0bc",
         "art": "carpool_loop",
     },
+    {
+        "file": "card-portfolio-chatbot.svg",
+        "title": "Ask about Prithvi",
+        "lines": ["The chatbot on my portfolio.", "BM25 over 52 knowledge sections,", "Groq answers in 1-1.5 s."],
+        "chips": ["AWS Lambda", "Groq", "BM25", "Node.js"],
+        "pill": "LIVE DEMO",
+        "accent": "#8f7cff",
+        "accent2": "#4c8dff",
+        "art": "retrieval_orbit",
+    },
 ]
 
 JOURNEY = [
@@ -463,6 +473,52 @@ def card_art(kind: str, a: str, b: str) -> str:
     <rect x="-3.5" y="-5" width="7.5" height="7" rx="2" fill="#476a69"/>
     <path d="M7-4v1m0 3v1" stroke="#fbf3c4" stroke-width="1.5" stroke-linecap="round"/>
   </g></g>
+</g>"""
+    if kind == "retrieval_orbit":
+        # Knowledge cards orbit a chat bubble in 3D; each lights up as it
+        # swings to the front, like BM25 picking sections for an answer.
+        cx, cy, R, dur, frames = 398, 122, 60, 12, 36
+        cards = []
+        for i in range(6):
+            xs, ys, ss, os_, gs = [], [], [], [], []
+            for f in range(frames + 1):
+                t = 2 * math.pi * (f / frames + i / 6)
+                px, py, pz = _project(math.cos(t), 0.0, math.sin(t), 0.0, 0.5)
+                near = max(0.0, min(1.0, (1 - pz) / 2))
+                xs.append(cx + px * R)
+                ys.append(cy + 4 + py * R)
+                ss.append(0.62 + 0.5 * near)
+                os_.append(0.3 + 0.7 * near)
+                gs.append(max(0.0, (near - 0.82) / 0.18))
+            pos = ";".join(f"{x:.1f} {y:.1f}" for x, y in zip(xs, ys))
+            cards.append(
+                f'<g><animateTransform attributeName="transform" type="translate" values="{pos}" dur="{dur}s" repeatCount="indefinite"/>'
+                f'<g><animateTransform attributeName="transform" type="scale" values="{_vals(ss, "{:.2f}")}" dur="{dur}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="{_vals(os_, "{:.2f}")}" dur="{dur}s" repeatCount="indefinite"/>'
+                f'<rect x="-8" y="-10" width="16" height="20" rx="2.5" fill="#1b2240" stroke="#ffffff" stroke-opacity=".35"/>'
+                f'<rect x="-8" y="-10" width="16" height="20" rx="2.5" fill="{a}" opacity="0">'
+                f'<animate attributeName="opacity" values="{_vals(gs, "{:.2f}")}" dur="{dur}s" repeatCount="indefinite"/></rect>'
+                f'<path d="M-4.5-5h9M-4.5-1h7M-4.5 3h5" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round"/>'
+                "</g></g>"
+            )
+        dots = "".join(
+            f'<circle cx="{x}" cy="0" r="2.6" fill="#ffffff">'
+            f'<animate attributeName="cy" values="0;-3;0;0" keyTimes="0;.25;.5;1" begin="{d}s" dur="1.2s" repeatCount="indefinite"/></circle>'
+            for x, d in ((-7, 0), (0, 0.15), (7, 0.3))
+        )
+        return f"""<g aria-hidden="true">
+  <defs><linearGradient id="bub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>
+  <filter id="bubglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <ellipse cx="{cx}" cy="{cy + 46}" rx="58" ry="9" fill="#060a16" opacity=".55"/>
+  <ellipse cx="{cx}" cy="{cy + 4}" rx="{R}" ry="{R * 0.48:.0f}" fill="none" stroke="{a}" stroke-opacity=".28" stroke-dasharray="2 4"/>
+  {"".join(cards)}
+  <g transform="translate({cx} {cy - 2})">
+    <animateTransform attributeName="transform" type="translate" values="{cx} {cy - 2};{cx} {cy - 7};{cx} {cy - 2}" dur="4s" repeatCount="indefinite"/>
+    <rect x="-24" y="-17" width="48" height="32" rx="14" fill="{a}" opacity=".5" filter="url(#bubglow)"/>
+    <path d="M-10 14-16 23-1 14Z" fill="url(#bub)"/>
+    <rect x="-24" y="-17" width="48" height="32" rx="14" fill="url(#bub)"/>
+    {dots}
+  </g>
 </g>"""
     if kind == "graph3d":
         rnd = _random.Random(11)

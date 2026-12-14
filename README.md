@@ -50,12 +50,18 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://rolecraft-atr5.onrender.com/"><img src="assets/card-rolecraft.svg" alt="RoleCraft: DOCX-only resume tailoring that preserves Word formatting and returns the resume, outreach drafts, and review notes in one ZIP" width="100%"></a>
-      <p align="center"><a href="https://rolecraft-atr5.onrender.com/"><b>▶ Live demo</b></a> · <a href="https://github.com/PrithviHL/rolecraft">Code</a></p>
-    </td>
-    <td width="50%" valign="top">
       <a href="https://ride-along-rabh.onrender.com/"><img src="assets/card-ride-along.svg" alt="Ride Along: a carpool board on AWS DynamoDB. Contact details are shared after a driver approves, and an AI QA agent plus 71 automated tests check every pull request." width="100%"></a>
       <p align="center"><a href="https://ride-along-rabh.onrender.com/"><b>▶ Live demo</b></a> · <a href="https://prithvihl.github.io/#project/ride-along">Project details</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://prithvihl.github.io/#chat"><img src="assets/card-portfolio-chatbot.svg" alt="Ask about Prithvi: the chatbot on my portfolio. BM25 retrieval over 52 knowledge sections on AWS Lambda, with Groq answers in 1 to 1.5 seconds." width="100%"></a>
+      <p align="center"><a href="https://prithvihl.github.io/#chat"><b>▶ Live demo</b></a> · <a href="https://prithvihl.github.io/#project/portfolio-chatbot">Project details</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://rolecraft-atr5.onrender.com/"><img src="assets/card-rolecraft.svg" alt="RoleCraft: DOCX-only resume tailoring that preserves Word formatting and returns the resume, outreach drafts, and review notes in one ZIP" width="100%"></a>
+      <p align="center"><a href="https://rolecraft-atr5.onrender.com/"><b>▶ Live demo</b></a> · <a href="https://github.com/PrithviHL/rolecraft">Code</a></p>
     </td>
   </tr>
 </table>
