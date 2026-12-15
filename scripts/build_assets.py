@@ -7,6 +7,11 @@ GitHub renders it reliably. Edit the text in the DATA section, then run:
     python3 scripts/build_assets.py
 
 and commit the regenerated files in assets/.
+
+To reuse each card's animated art on the portfolio site, also export it as a
+small square SVG per card:
+
+    python3 scripts/build_assets.py --art-dir ../PrithviHL.github.io/assets/art
 """
 
 from __future__ import annotations
@@ -806,7 +811,42 @@ def about() -> str:
     return svg(w, h, body, "About me: " + ABOUT_INTRO + " " + " ".join(f"{l}: {t}" for _, l, t in ABOUT))
 
 
+# Where each art style draws inside the 480x250 card (x0, y0, x1, y1), measured
+# over a full animation cycle. Used to crop the art on its own.
+ART_BOUNDS = {
+    "iso_bars": (347, 89, 456, 167),
+    "graph3d": (326, 77, 471, 207),
+    "iso_route": (333, 63, 463, 158),
+    "ring3d": (332, 68, 464, 185),
+    "document_stack": (345, 80, 455, 179),
+    "carpool_loop": (331, 91, 462, 171),
+    "retrieval_orbit": (329, 97, 467, 177),
+}
+
+
+def art_only(c: dict) -> str:
+    """The card's animated art alone, cropped to a square around it."""
+    x0, y0, x1, y1 = ART_BOUNDS[c["art"]]
+    side = max(x1 - x0, y1 - y0) + 12
+    vx, vy = (x0 + x1 - side) / 2, (y0 + y1 - side) / 2
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{side:.0f}" height="{side:.0f}" '
+        f'viewBox="{vx:.0f} {vy:.0f} {side:.0f} {side:.0f}" aria-hidden="true">\n'
+        f'{card_art(c["art"], c["accent"], c["accent2"])}\n</svg>\n'
+    )
+
+
 def main() -> None:
+    import sys
+
+    if "--art-dir" in sys.argv:
+        art_dir = Path(sys.argv[sys.argv.index("--art-dir") + 1]).resolve()
+        art_dir.mkdir(parents=True, exist_ok=True)
+        for c in CARDS:
+            name = c["file"].removeprefix("card-")
+            (art_dir / name).write_text(art_only(c), encoding="utf-8")
+            print(f"wrote {art_dir.name}/{name}")
+        return
     OUT.mkdir(exist_ok=True)
     files = {
         "header.svg": header(),
