@@ -93,7 +93,7 @@ CARDS = [
     {
         "file": "card-ride-along.svg",
         "title": "Ride Along",
-        "lines": ["Carpool board on AWS DynamoDB.", "Finds rides from nearby towns.", "AI agent + 121 tests per PR."],
+        "lines": ["Carpool board on AWS DynamoDB.", "Finds rides from nearby towns.", "AI agent + 124 tests per PR."],
         "chips": ["Node.js", "AWS", "Playwright", "Claude Code"],
         "pill": "LIVE DEMO",
         "accent": "#a48bff",
