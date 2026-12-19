@@ -30,7 +30,7 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://leavenow-prithvihl.onrender.com"><img src="assets/card-leavenow-gainesville.svg" alt="LeaveNow: 972 Gainesville RTS stops, live bus tracking and missed-bus alerts, 181 automated tests, 92.8% server line coverage" width="100%"></a>
+      <a href="https://leavenow-prithvihl.onrender.com"><img src="assets/card-leavenow-gainesville.svg" alt="LeaveNow: 972 Gainesville RTS stops, live bus tracking and a one-tap live example, 203 automated tests, 93.8% server line coverage" width="100%"></a>
       <p align="center"><a href="https://leavenow-prithvihl.onrender.com"><b>▶ Live demo</b></a> · <a href="https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/tree/feature/streamlit-containers">Code</a> · <a href="https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md">Evaluation</a></p>
     </td>
     <td width="50%" valign="top">
@@ -68,17 +68,18 @@
 
 <sub>Live demos run on free hosting and may take up to a minute to wake up.</sub>
 
-### LeaveNow — current release (December 14, 2026)
+### LeaveNow — current release (December 19, 2026)
 
 | Metric | Result | Scope |
 |---|---:|---|
-| Automated tests | **181 passed** | 105 Node + 76 Python; [CI](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/49380260136) and [container/Kubernetes](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/49380260335) workflows passed |
-| Server line coverage | **92.8%** | Recommendations, start-of-route and approach modules 100%; tracking 95.4% |
-| Walking oracle | **1,296 pairs** | Generated directed/stair/crossing routes checked against Dijkstra (Nov 18) |
-| Robustness cases | **128 evidence combinations · 600 delay scenarios** | Calculation and transfer-feasibility checks (Nov 18) |
-| Real-feed sample | **120 searches · 2,428 candidates · 0 invariant failures** | One service date, 16.8 ms median / 62.5 ms p95 local routing (Nov 18) |
+| Automated tests | **203 passed** | 114 Node + 89 Python in clean containers; [CI](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/50550091529) and [container/Kubernetes](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/50550091629) workflows |
+| Server line coverage | **93.8%** | Node built-in coverage; the app screen (Python) is 93% |
+| Real-feed sample | **120 searches · 2,436 candidates · 4,905 walks · 0 failures** | Re-run Dec 19 on the Fall 2026 RTS feed; 16.2 ms median / 69.3 ms p95 local routing |
+| Journey availability | **3.1× (15/60 → 47/60)** | Direct-only versus one-transfer routing on the same 60 sampled searches |
+| Live site | **1.4–2.6 s per search · 34 live buses seen at startup** | Signed-in browser on the live site, all three time modes |
+| Walking oracle | **1,296 pairs** | Generated directed/stair/crossing routes checked against Dijkstra |
 
-New in December: missed-bus detection with a "Did you get on?" check and riding mode to the get-off stop, timetable times for buses parked at their first stop, a stop-by-stop trip list, road-following live bus lines, email accounts (Amazon Cognito), saved places, leave reminders, home-screen install and accessibility support. Real-world bus-arrival MAE and measured pedestrian accuracy remain unmeasured. [Canonical evidence and version history](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [Saved JSON snapshot](metrics/leavenow.json).
+New for launch: **Try a live example** (picks a bus about 10 minutes from a stop and fills in the trip), a usage log in **Amazon DynamoDB** (people, visits, searches and daily totals, never trips or locations, on fixed capacity inside the always-free tier), password-reset help for email accounts, and a fix that restored the all-routes live bus lookup (0 → 34 buses). Earlier in December: missed-bus detection with a "Did you get on?" check and riding mode, timetable times for parked buses, a stop-by-stop trip list, road-following bus lines, email accounts (Amazon Cognito), saved places, reminders, home-screen install and accessibility support. Real-world bus-arrival MAE and measured pedestrian accuracy remain unmeasured. [Canonical evidence and version history](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [Saved JSON snapshot](metrics/leavenow.json).
 
 ### LeaveNow — historical pre-OSM routing results
 
