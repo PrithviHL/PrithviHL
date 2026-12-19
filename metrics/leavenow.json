@@ -124,27 +124,48 @@
     "Render hosts a Docker service; Kubernetes is tested locally/in CI. AWS EKS/DynamoDB are not deployed."
   ],
   "currentRelease": {
-    "date": "2026-12-14",
-    "codeCommit": "df28a76",
+    "date": "2026-12-19",
+    "codeCommit": "73b2ac4",
     "automatedTests": {
-      "node": 105,
-      "python": 76,
-      "total": 181,
+      "node": 114,
+      "python": 89,
+      "total": 203,
       "failures": 0
     },
-    "serverLineCoveragePercent": 92.75,
-    "moduleLineCoveragePercent": {
-      "recommendations.js": 100,
-      "start.js": 100,
-      "approach.js": 100,
-      "tracking.js": 95.39,
-      "schedule.js": 95.91,
-      "journeys.js": 92.23
+    "serverLineCoveragePercent": 93.77,
+    "appScreenLineCoveragePercent": 93,
+    "realFeedCheck": {
+      "searches": 120,
+      "candidateJourneys": 2436,
+      "transferJourneys": 33,
+      "routedWalks": 4905,
+      "invariantFailures": 0,
+      "seed": 20261118,
+      "localLatencyMs": {
+        "p50": 16.2,
+        "p95": 69.3,
+        "max": 96.5
+      },
+      "routingRunMs": {
+        "p50": 13.9,
+        "p95": 48.0
+      },
+      "oneTransferVsDirect": {
+        "withTrip": 47,
+        "directOnly": 15,
+        "of": 60
+      },
+      "node": "v24.24.0 (Apple Silicon)"
     },
-    "ci": [
-      "https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/49380260136",
-      "https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/49380260335"
-    ],
+    "liveSite": {
+      "searchSeconds": "1.4\u20132.6 (Leave now, Depart at, Arrive by)",
+      "liveBusesAtStartup": 34,
+      "memoryMB": {
+        "busDataServerIdle": 139,
+        "webServer1Visitor": 147,
+        "webServer6Visitors": 163
+      }
+    },
     "features": [
       "Google or email/password (Amazon Cognito) sign-in",
       "Saved Home/Work and recent places, shareable trip links",
@@ -153,8 +174,26 @@
       "Missed-bus detection with a 'Did you get on?' check and riding mode",
       "Timetable times for buses parked at their first stop",
       "Road-following live bus approach line",
-      "Stop-by-stop trip list with expandable stops"
+      "Stop-by-stop trip list with expandable stops",
+      "Try a live example: picks a bus about 10 minutes from a stop and fills in a trip",
+      "Usage log in Amazon DynamoDB (people, visits, searches, daily totals; never trips or locations), within the always-free tier",
+      "Forgotten-password help for email accounts"
     ],
-    "scope": "Feed-run, latency and memory figures in this file are from 2026-11-18 and were not re-run for this release."
+    "fixes": [
+      "All-routes live bus lookup no longer drops buses when RTS adds a 'No data found' note (0 to 34 live buses)",
+      "Live-example note names the stop the selected trip really uses"
+    ],
+    "previousRelease": {
+      "date": "2026-12-14",
+      "codeCommit": "df28a76",
+      "automatedTests": {
+        "node": 105,
+        "python": 76,
+        "total": 181,
+        "failures": 0
+      },
+      "serverLineCoveragePercent": 92.75
+    },
+    "scope": "Tests in clean Node 24 / Python 3.12 containers. Real-feed and latency figures re-run 2026-12-19; live-site figures measured in a signed-in browser and a local container. Not real-world arrival accuracy."
   }
 }
