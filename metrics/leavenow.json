@@ -125,11 +125,11 @@
   ],
   "currentRelease": {
     "date": "2026-12-19",
-    "codeCommit": "73b2ac4",
+    "codeCommit": "179c2a3",
     "automatedTests": {
-      "node": 114,
-      "python": 89,
-      "total": 203,
+      "node": 118,
+      "python": 100,
+      "total": 218,
       "failures": 0
     },
     "serverLineCoveragePercent": 93.77,
@@ -158,7 +158,7 @@
       "node": "v24.24.0 (Apple Silicon)"
     },
     "liveSite": {
-      "searchSeconds": "1.4\u20132.6 (Leave now, Depart at, Arrive by)",
+      "searchSeconds": "1.4–2.6 (Leave now, Depart at, Arrive by)",
       "liveBusesAtStartup": 34,
       "memoryMB": {
         "busDataServerIdle": 139,
@@ -177,11 +177,20 @@
       "Stop-by-stop trip list with expandable stops",
       "Try a live example: picks a bus about 10 minutes from a stop and fills in a trip",
       "Usage log in Amazon DynamoDB (people, visits, searches, daily totals; never trips or locations), within the always-free tier",
-      "Forgotten-password help for email accounts"
+      "Forgotten-password help for email accounts",
+      "Add to Home Screen tip for iPhone and Android (Install button where Chrome offers one)",
+      "Dark 'Loading LeaveNow…' screen instead of a blank white page while the app starts"
     ],
     "fixes": [
       "All-routes live bus lookup no longer drops buses when RTS adds a 'No data found' note (0 to 34 live buses)",
-      "Live-example note names the stop the selected trip really uses"
+      "Live-example note names the stop the selected trip really uses",
+      "The bus a rider chose stays listed until 'Did you get on?' is answered (the minute replan used to drop it)",
+      "Email (Cognito) sign-out returns to the home page instead of an 'Invalid request' page",
+      "Trips on another day say so: 'Tomorrow 10:55 AM', a weekday, or a date",
+      "Save-place star offers Home and Work after page refreshes",
+      "Trip card and stop list use live bus times and say Live",
+      "Same start and destination explained instead of 'No bus trip found'",
+      "iPhone home-screen icon opens LeaveNow in Safari (Streamlit pages load blank as full-screen home-screen apps)"
     ],
     "previousRelease": {
       "date": "2026-12-14",
@@ -194,6 +203,13 @@
       },
       "serverLineCoveragePercent": 92.75
     },
-    "scope": "Tests in clean Node 24 / Python 3.12 containers. Real-feed and latency figures re-run 2026-12-19; live-site figures measured in a signed-in browser and a local container. Not real-world arrival accuracy."
+    "scope": "Tests in clean Node 24 / Python 3.12 containers. Real-feed and latency figures re-run 2026-12-19; live-site figures measured in a signed-in browser and a local container. Not real-world arrival accuracy.",
+    "endToEndCheck": {
+      "where": "Live site, signed in with a test email account",
+      "issuesFound": 6,
+      "issuesFixed": 6,
+      "fixesConfirmedOnLiveSite": 4,
+      "notConfirmedLive": "Live trip-card times and keeping the tracked bus need a bus sharing its location; no RTS bus was live on the Saturday evening of the check. Both are covered by automated tests."
+    }
   }
 }
