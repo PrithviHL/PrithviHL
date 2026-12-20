@@ -63,7 +63,7 @@ CARDS = [
     {
         "file": "card-leavenow-gainesville.svg",
         "title": "LeaveNow",
-        "lines": ["Gainesville RTS: 972 stops, live", "buses + a one-tap live example.", "218 tests, tested end to end."],
+        "lines": ["Gainesville RTS: 972 stops, live", "buses + a one-tap live example.", "226 tests, phone-tested."],
         "chips": ["Node.js", "Python", "GTFS", "Docker"],
         "pill": "LIVE DEMO",
         "accent": "#ff9f43",
@@ -93,7 +93,7 @@ CARDS = [
     {
         "file": "card-ride-along.svg",
         "title": "Ride Along",
-        "lines": ["Carpool board on AWS DynamoDB.", "Finds rides from nearby towns.", "AI agent + 133 tests per PR."],
+        "lines": ["Carpool board on AWS DynamoDB.", "Finds rides from nearby towns.", "AI agent + 145 tests per PR."],
         "chips": ["Node.js", "AWS", "Playwright", "Claude Code"],
         "pill": "LIVE DEMO",
         "accent": "#a48bff",

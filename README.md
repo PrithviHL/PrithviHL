@@ -30,7 +30,7 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://leavenow-prithvihl.onrender.com"><img src="assets/card-leavenow-gainesville.svg" alt="LeaveNow: 972 Gainesville RTS stops, live bus tracking and a one-tap live example, tested end to end before launch, 218 automated tests, 93.8% server line coverage" width="100%"></a>
+      <a href="https://leavenow-prithvihl.onrender.com"><img src="assets/card-leavenow-gainesville.svg" alt="LeaveNow: 972 Gainesville RTS stops, live bus tracking and a one-tap live example, tested end to end and on phones before launch, 226 automated tests, 93.7% server line coverage" width="100%"></a>
       <p align="center"><a href="https://leavenow-prithvihl.onrender.com"><b>▶ Live demo</b></a> · <a href="https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/tree/feature/streamlit-containers">Code</a> · <a href="https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md">Evaluation</a></p>
     </td>
     <td width="50%" valign="top">
@@ -68,19 +68,20 @@
 
 <sub>Live demos run on free hosting and may take up to a minute to wake up.</sub>
 
-### LeaveNow — current release (December 19, 2026)
+### LeaveNow — launch release (December 20, 2026)
 
 | Metric | Result | Scope |
 |---|---:|---|
-| Automated tests | **218 passed** | 118 Node + 100 Python in clean containers; [CI](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/50563981708) and [container/Kubernetes](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/50563981714) workflows |
+| Automated tests | **226 passed** | 121 Node + 105 Python in clean containers; [CI](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/50654166637) and [container/Kubernetes](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/actions/runs/50654166651) workflows |
 | End-to-end test on the live site | **6 issues found · 6 fixed** | Every feature and scenario by hand with a signed-in test account; 4 fixes re-checked live, 2 need a running bus and are covered by tests |
-| Server line coverage | **93.8%** | Node built-in coverage; the app screen (Python) is 93% |
+| Phone launch check | **12 issues found · 12 fixed** | Every button tapped at iPhone size, plus 320 px phones and tablets |
+| Server line coverage | **93.7%** | Node built-in coverage; the app screen (Python) is 93% |
 | Real-feed sample | **120 searches · 2,436 candidates · 4,905 walks · 0 failures** | Re-run Dec 19 on the Fall 2026 RTS feed; 16.2 ms median / 69.3 ms p95 local routing |
 | Journey availability | **3.1× (15/60 → 47/60)** | Direct-only versus one-transfer routing on the same 60 sampled searches |
 | Live site | **1.4–2.6 s per search · 34 live buses seen at startup** | Signed-in browser on the live site, all three time modes |
 | Walking oracle | **1,296 pairs** | Generated directed/stair/crossing routes checked against Dijkstra |
 
-New for launch: **Try a live example** (picks a bus about 10 minutes from a stop and fills in the trip), a usage log in **Amazon DynamoDB** (people, visits, searches and daily totals, never trips or locations, on fixed capacity inside the always-free tier), password-reset help for email accounts, an Add to Home Screen tip, a dark loading screen while the app starts, and a fix that restored the all-routes live bus lookup (0 → 34 buses). The end-to-end test's fixes: the chosen bus now stays listed until "Did you get on?" is answered, email sign-out returns home instead of an error page, next-day trips say "Tomorrow", and the trip card uses live times. Earlier in December: missed-bus detection with a "Did you get on?" check and riding mode, timetable times for parked buses, a stop-by-stop trip list, road-following bus lines, email accounts (Amazon Cognito), saved places, reminders, home-screen install and accessibility support. Real-world bus-arrival MAE and measured pedestrian accuracy remain unmeasured. [Canonical evidence and version history](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [Saved JSON snapshot](metrics/leavenow.json).
+New for launch: a **phone-first layout** (account behind a ⋮ menu, saved and recent places shown when a box is tapped, 12-hour times), **Try a live example** (picks a bus about 10 minutes from a stop and fills in the trip), a usage log in **Amazon DynamoDB** (people, visits, searches and daily totals, never trips or locations, on fixed capacity inside the always-free tier), password-reset help for email accounts, an Add to Home Screen tip, a dark loading screen while the app starts, and a fix that restored the all-routes live bus lookup (0 → 34 buses). The end-to-end test's fixes: the chosen bus now stays listed until "Did you get on?" is answered, email sign-out returns home instead of an error page, next-day trips say "Tomorrow", and the trip card uses live times. Earlier in December: missed-bus detection with a "Did you get on?" check and riding mode, timetable times for parked buses, a stop-by-stop trip list, road-following bus lines, email accounts (Amazon Cognito), saved places, reminders, home-screen install and accessibility support. Real-world bus-arrival MAE and measured pedestrian accuracy remain unmeasured. [Canonical evidence and version history](https://github.com/PrithviHL/LeaveNow-Real-Time-Bus-Location-Tracking-and-Smart-Departure-Prediction/blob/feature/streamlit-containers/docs/project-metrics.md) · [Saved JSON snapshot](metrics/leavenow.json).
 
 ### LeaveNow — historical pre-OSM routing results
 
