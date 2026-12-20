@@ -121,18 +121,18 @@
     "Actual bus arrival MAE, signed bias and p90 error are unmeasured: no independently observed arrival dataset.",
     "Walking accuracy is unmeasured: no timed pedestrian ground truth.",
     "One-date generated searches do not establish citywide coverage, global optimality or guaranteed connections.",
-    "Render hosts a Docker service; Kubernetes is tested locally/in CI. AWS EKS/DynamoDB are not deployed."
+    "Render hosts a Docker service; Kubernetes is tested locally/in CI. AWS EKS is not deployed; the usage log runs on Amazon DynamoDB."
   ],
   "currentRelease": {
-    "date": "2026-12-19",
-    "codeCommit": "179c2a3",
+    "date": "2026-12-20",
+    "codeCommit": "675cb34",
     "automatedTests": {
-      "node": 118,
-      "python": 100,
-      "total": 218,
+      "node": 121,
+      "python": 105,
+      "total": 226,
       "failures": 0
     },
-    "serverLineCoveragePercent": 93.77,
+    "serverLineCoveragePercent": 93.73,
     "appScreenLineCoveragePercent": 93,
     "realFeedCheck": {
       "searches": 120,
@@ -179,7 +179,9 @@
       "Usage log in Amazon DynamoDB (people, visits, searches, daily totals; never trips or locations), within the always-free tier",
       "Forgotten-password help for email accounts",
       "Add to Home Screen tip for iPhone and Android (Install button where Chrome offers one)",
-      "Dark 'Loading LeaveNow…' screen instead of a blank white page while the app starts"
+      "Dark 'Loading LeaveNow…' screen instead of a blank white page while the app starts",
+      "Phone layout: account behind a ⋮ menu, compact planner, saved and recent places shown when a box is tapped",
+      "12-hour AM/PM times and MM/DD/YYYY dates in Depart at / Arrive by"
     ],
     "fixes": [
       "All-routes live bus lookup no longer drops buses when RTS adds a 'No data found' note (0 to 34 live buses)",
@@ -190,18 +192,23 @@
       "Save-place star offers Home and Work after page refreshes",
       "Trip card and stop list use live bus times and say Live",
       "Same start and destination explained instead of 'No bus trip found'",
-      "iPhone home-screen icon opens LeaveNow in Safari (Streamlit pages load blank as full-screen home-screen apps)"
+      "iPhone home-screen icon opens LeaveNow in Safari (Streamlit pages load blank as full-screen home-screen apps)",
+      "Tapping a box that already holds a place offers saved and recent places instead of 'No matches'",
+      "Save-place star fills once a place is saved as Home or Work",
+      "Ticket and trip-card times keep AM/PM on the same line on phones and tablets",
+      "Rider-friendly message when live bus data is unavailable; the technical detail goes to the server log",
+      "Swap button no longer overlaps the place boxes on phones"
     ],
     "previousRelease": {
-      "date": "2026-12-14",
-      "codeCommit": "df28a76",
+      "date": "2026-12-19",
+      "codeCommit": "179c2a3",
       "automatedTests": {
-        "node": 105,
-        "python": 76,
-        "total": 181,
+        "node": 118,
+        "python": 100,
+        "total": 218,
         "failures": 0
       },
-      "serverLineCoveragePercent": 92.75
+      "serverLineCoveragePercent": 93.77
     },
     "scope": "Tests in clean Node 24 / Python 3.12 containers. Real-feed and latency figures re-run 2026-12-19; live-site figures measured in a signed-in browser and a local container. Not real-world arrival accuracy.",
     "endToEndCheck": {
@@ -210,6 +217,14 @@
       "issuesFixed": 6,
       "fixesConfirmedOnLiveSite": 4,
       "notConfirmedLive": "Live trip-card times and keeping the tracked bus need a bus sharing its location; no RTS bus was live on the Saturday evening of the check. Both are covered by automated tests."
+    },
+    "phoneLaunchCheck": {
+      "date": "2026-12-20",
+      "screens": "375×812 (iPhone), 320 px, tablet and desktop",
+      "how": "Signed-out pages on the live site; signed-in screens in a local copy of the production image with timetable trips",
+      "issuesFound": 12,
+      "issuesFixed": 12,
+      "notCovered": "Live bus tracking and 'Did you get on?' need a running bus (covered by automated tests and the Dec 19 end-to-end test); map dragging on a real touchscreen"
     }
   }
 }
