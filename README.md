@@ -50,7 +50,7 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://ride-along-rabh.onrender.com/"><img src="assets/card-ride-along.svg" alt="Ride Along: a carpool board on AWS DynamoDB that matches riders to rides from nearby towns and along the route, with a private chat after the driver approves. An AI QA agent and 124 automated tests check every pull request." width="100%"></a>
+      <a href="https://ride-along-rabh.onrender.com/"><img src="assets/card-ride-along.svg" alt="Ride Along: an installable carpool web app on AWS DynamoDB that matches riders to rides from nearby towns and along the route, with a private chat after the driver approves. An AI QA agent and 133 automated tests check every pull request." width="100%"></a>
       <p align="center"><a href="https://ride-along-rabh.onrender.com/"><b>▶ Live demo</b></a> · <a href="https://prithvihl.github.io/#project/ride-along">Project details</a></p>
     </td>
     <td width="50%" valign="top">
