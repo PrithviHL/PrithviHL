@@ -63,7 +63,7 @@ CARDS = [
     {
         "file": "card-leavenow-gainesville.svg",
         "title": "LeaveNow",
-        "lines": ["Gainesville RTS: 972 stops, live", "buses + a one-tap live example.", "203 tests, 93.8% coverage."],
+        "lines": ["Gainesville RTS: 972 stops, live", "buses + a one-tap live example.", "218 tests, tested end to end."],
         "chips": ["Node.js", "Python", "GTFS", "Docker"],
         "pill": "LIVE DEMO",
         "accent": "#ff9f43",
