@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://prithvihl.github.io"><img src="https://img.shields.io/badge/Portfolio-prithvihl.github.io-7c6cf0?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio: prithvihl.github.io"></a>
   <a href="https://www.linkedin.com/in/prithvihl/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:prithvihlnew@gmail.com"><img src="https://img.shields.io/badge/Email-1f2937?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="mailto:prithviusanew@gmail.com"><img src="https://img.shields.io/badge/Email-1f2937?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
   <a href="https://instagram.com/prithvi_gowda_001"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
   <a href="https://spanscope-llm-observability-dashboard.onrender.com/"><img src="https://img.shields.io/badge/Live_demos-5-2fe0a0?style=for-the-badge&logo=render&logoColor=white" alt="5 live demos"></a>
 </p>
